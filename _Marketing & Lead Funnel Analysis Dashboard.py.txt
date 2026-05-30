@@ -1,0 +1,187 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+# -----------------------------
+# Sample Marketing Funnel Data
+# -----------------------------
+visitors = 10000
+leads = 2500
+qualified_leads = 1200
+customers = 400
+revenue = 52000
+
+
+channels = ['Organic', 'Social', 'Email', 'Paid Ads', 'Referral']
+lead_counts = [700, 900, 500, 300, 100]
+customer_counts = [120, 100, 140, 30, 50]
+
+
+months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
+monthly_leads = [300, 450, 520, 650, 720, 850]
+
+
+# -----------------------------
+# Create Figure
+# -----------------------------
+plt.style.use('ggplot')
+
+
+fig = plt.figure(figsize=(16, 9))
+fig.suptitle(
+    'Marketing & Lead Funnel Analysis Dashboard',
+    fontsize=22,
+    fontweight='bold'
+)
+
+
+# -----------------------------
+# KPI Cards
+# -----------------------------
+kpis = [
+    ('Visitors', f'{visitors:,}'),
+    ('Leads', f'{leads:,}'),
+    ('Qualified', f'{qualified_leads:,}'),
+    ('Customers', f'{customers:,}'),
+    ('Conversion', f'{customers/visitors*100:.1f}%'),
+    ('Revenue', f'${revenue:,}')
+]
+
+
+for i, (title, value) in enumerate(kpis):
+    ax = fig.add_axes([0.02 + i*0.16, 0.82, 0.14, 0.10])
+
+
+    ax.set_xticks([])
+    ax.set_yticks([])
+
+
+    ax.text(
+        0.5,
+        0.65,
+        title,
+        ha='center',
+        fontsize=10
+    )
+
+
+    ax.text(
+        0.5,
+        0.25,
+        value,
+        ha='center',
+        fontsize=18,
+        fontweight='bold'
+    )
+
+
+# -----------------------------
+# Funnel Chart
+# -----------------------------
+ax1 = fig.add_axes([0.04, 0.42, 0.28, 0.32])
+
+
+stages = [
+    'Visitors',
+    'Leads',
+    'Qualified Leads',
+    'Customers'
+]
+
+
+values = [
+    visitors,
+    leads,
+    qualified_leads,
+    customers
+]
+
+
+ax1.barh(stages, values)
+ax1.invert_yaxis()
+ax1.set_title('Marketing Funnel')
+
+
+# -----------------------------
+# Channel Performance
+# -----------------------------
+ax2 = fig.add_axes([0.38, 0.42, 0.28, 0.32])
+
+
+x = np.arange(len(channels))
+width = 0.35
+
+
+ax2.bar(
+    x - width/2,
+    lead_counts,
+    width,
+    label='Leads'
+)
+
+
+ax2.bar(
+    x + width/2,
+    customer_counts,
+    width,
+    label='Customers'
+)
+
+
+ax2.set_xticks(x)
+ax2.set_xticklabels(channels, rotation=20)
+ax2.set_title('Channel Performance')
+ax2.legend()
+
+
+# -----------------------------
+# Monthly Lead Trend
+# -----------------------------
+ax3 = fig.add_axes([0.72, 0.42, 0.24, 0.32])
+
+
+ax3.plot(
+    months,
+    monthly_leads,
+    marker='o',
+    linewidth=3
+)
+
+
+ax3.set_title('Monthly Lead Trend')
+ax3.set_ylabel('Leads')
+
+
+# -----------------------------
+# Lead Source Distribution
+# -----------------------------
+ax4 = fig.add_axes([0.05, 0.08, 0.25, 0.22])
+
+
+ax4.pie(
+    lead_counts,
+    labels=channels,
+    autopct='%1.1f%%'
+)
+
+
+ax4.set_title('Lead Source Distribution')
+
+
+# -----------------------------
+# Insights & Recommendations
+# -----------------------------
+ax5 = fig.add_axes([0.38, 0.05, 0.58, 0.25])
+ax5.axis('off')
+
+
+text = """
+KEY INSIGHTS
+
+
+• Social Media drives the highest traffic volume.
+• Email Marketing achieves the highest conversion rate.
+• Largest drop-off occurs between Visitors and Leads.
+• Referral traffic delivers high-quality leads.
+• Overall conversion rate is
